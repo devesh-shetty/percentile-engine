@@ -74,8 +74,8 @@ func NewHDRHistogram(lowestDiscernible, highestTrackable int64, significantDigit
 
 func (h *HDRHistogram) Add(v float64) {
 	iv := int64(v)
-	if iv < 0 {
-		iv = 0
+	if iv < h.lowestDiscernible {
+		iv = h.lowestDiscernible
 	}
 	idx := h.countsIndex(iv)
 	if idx < 0 || idx >= h.countsLen {

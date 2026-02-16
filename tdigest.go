@@ -8,6 +8,10 @@ import (
 // TDigest is a streaming quantile estimator that maintains a compressed
 // representation of a distribution using centroids. It uses the k1 (arcsine)
 // scale function for compression, giving higher precision at extreme quantiles.
+//
+// Note: totalCount and centroid weights use float64, which loses integer
+// precision above 2^53 (~9 quadrillion). For streams exceeding that count,
+// consider using int64 counters with separate float64 means.
 type TDigest struct {
 	delta      float64
 	centroids  []centroid

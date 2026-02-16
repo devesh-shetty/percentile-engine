@@ -11,6 +11,10 @@ import (
 //	|v - v^| / v <= alpha
 //
 // where alpha is the relative accuracy parameter.
+//
+// Note: bucket counts and totalCount use float64, which loses integer
+// precision above 2^53 (~9 quadrillion). For streams exceeding that count,
+// consider using int64 counters.
 type DDSketch struct {
 	alpha      float64
 	gamma      float64
